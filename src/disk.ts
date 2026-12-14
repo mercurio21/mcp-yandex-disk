@@ -45,7 +45,7 @@ export class DiskClient {
   }
 
   async request(method: string, path: string, opts: RequestOptions = {}): Promise<unknown> {
-    const label = `${method} ${path}`;
+    const label = `${method} ${path || "/"}`;
     const url = new URL(this.#base + path);
     for (const [k, v] of Object.entries(opts.query ?? {})) {
       if (v === undefined || v === '') continue;
